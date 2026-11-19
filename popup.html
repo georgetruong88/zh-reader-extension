@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Han Reader</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo">漢</span>
+    <div>
+      <h1>Han Reader</h1>
+      <p class="sub">Chinese popup dictionary</p>
+    </div>
+  </header>
+
+  <label class="row toggle">
+    <span>Enabled on this browser</span>
+    <input type="checkbox" id="enabled">
+  </label>
+
+  <div class="row">
+    <span>Trigger</span>
+    <div class="segmented" id="mode">
+      <button type="button" data-mode="hover">Hover</button>
+      <button type="button" data-mode="click">Click</button>
+    </div>
+  </div>
+
+  <div class="row slider-row">
+    <label for="hoverDelay">Hover delay <span id="hoverDelayVal"></span></label>
+    <input type="range" id="hoverDelay" min="0" max="600" step="50">
+  </div>
+
+  <div class="row slider-row">
+    <label for="fontSize">Popup text size <span id="fontSizeVal"></span></label>
+    <input type="range" id="fontSize" min="12" max="20" step="1">
+  </div>
+
+  <p class="hint">Select any Chinese text and right-click to look up a phrase.</p>
+
+  <a class="saved-link" href="options.html#saved" target="_blank" id="savedLink">
+    <span>★ Saved words</span><span id="savedCount">0</span>
+  </a>
+
+  <footer>
+    <a href="options.html" target="_blank" id="optionsLink">More settings &amp; about</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

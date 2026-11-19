@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Han Reader — Settings</title>
+<style>
+  body {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1c1e21;
+    line-height: 1.55;
+  }
+  h1 { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 9px; background: #1f2126; color: #ffd479;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  h2 { margin-top: 34px; font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  .card { background: #f7f7f8; border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
+  code { background: #eee; padding: 1px 5px; border-radius: 4px; }
+  ul { padding-left: 22px; }
+  a { color: #4478d1; }
+  footer { margin-top: 40px; font-size: 12.5px; color: #6b7078; }
+  .count { font-weight: 400; font-size: 13px; color: #6b7078; }
+  .btn { padding: 6px 12px; font-size: 12.5px; border-radius: 6px; border: 1px solid #d8d8d8; background: #fff; cursor: pointer; }
+  .btn:hover { background: #f0f0f0; }
+  .btn.danger { color: #c0392b; border-color: #e6b3ac; }
+  .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 4px 6px; color: #6b7078; font-weight: 600; border-bottom: 1px solid #ddd; }
+  td { padding: 6px; vertical-align: top; border-bottom: 1px solid #ececec; }
+  td.word-cell { white-space: nowrap; font-size: 1.1em; }
+  td.py-cell { color: #a67c00; white-space: nowrap; }
+  .del-btn { background: none; border: none; color: #b0b3b8; cursor: pointer; font-size: 15px; }
+  .del-btn:hover { color: #c0392b; }
+  .hint { font-size: 12.5px; color: #6b7078; }
+</style>
+</head>
+<body>
+  <h1><span class="logo">漢</span> Han Reader</h1>
+  <p>A popup dictionary for reading Chinese (Simplified or Traditional) anywhere on the web.</p>
+
+  <h2>How to use it</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Hover mode</strong> (default): move your mouse over any Chinese word and a tooltip with pinyin + definitions appears.</li>
+      <li><strong>Click mode</strong>: nothing shows until you click a word — the popup then stays open (pinned) until you click elsewhere or press <code>Esc</code>. Good for text-heavy pages where hover previews get distracting.</li>
+      <li><strong>Selections / phrases</strong>: drag-select any run of Chinese text (or right-click it → "Look up") to look up the exact phrase, or see it broken into words if it's not a single dictionary entry.</li>
+    </ul>
+  </div>
+
+  <h2>Settings</h2>
+  <div class="card">
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+      <input type="checkbox" id="enabled"> Enabled
+    </label>
+    <label style="display:block;margin-bottom:14px;">
+      Trigger mode:
+      <select id="mode">
+        <option value="hover">Hover</option>
+        <option value="click">Click</option>
+      </select>
+    </label>
+    <label style="display:block;margin-bottom:14px;">
+      Hover delay: <span id="hoverDelayVal"></span><br>
+      <input type="range" id="hoverDelay" min="0" max="600" step="50" style="width:100%">
+    </label>
+    <label style="display:block;">
+      Popup text size: <span id="fontSizeVal"></span><br>
+      <input type="range" id="fontSize" min="12" max="20" step="1" style="width:100%">
+    </label>
+  </div>
+
+  <h2 id="saved">Saved words <span class="count" id="savedCount"></span></h2>
+  <div class="card">
+    <div class="toolbar">
+      <button class="btn" id="exportCsv">Export CSV</button>
+      <button class="btn danger" id="clearSaved">Clear all</button>
+    </div>
+    <table id="savedTable">
+      <thead>
+        <tr><th>Word</th><th>Pinyin</th><th>Definition</th><th></th></tr>
+      </thead>
+      <tbody id="savedBody"></tbody>
+    </table>
+    <p class="hint" id="savedEmpty" style="display:none;">No saved words yet — click the ☆ star in any popup to save a word.</p>
+  </div>
+
+  <h2>How word lookup works</h2>
+  <div class="card">
+    <p>Han Reader indexes the full <strong>CC-CEDICT</strong> dictionary (~124,000 entries, both Simplified and Traditional forms) entirely inside the browser — no text from any page you visit is ever sent anywhere. When you point at a character, it tries the longest dictionary entry starting at that character (so compound words like <code>電腦</code>/<code>电脑</code> resolve as one word, not two single characters).</p>
+  </div>
+
+  <h2>Credits &amp; license</h2>
+  <div class="card">
+    <p>Dictionary data: <a href="https://cc-cedict.org/" target="_blank">CC-CEDICT</a>, © the CC-CEDICT contributors, licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</p>
+  </div>
+
+  <footer>Han Reader runs entirely locally — it does not collect, transmit, or store any browsing data.</footer>
+
+  <script src="lib/pinyin.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
